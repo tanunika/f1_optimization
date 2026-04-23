@@ -1,0 +1,127 @@
+<!-- frontend/index.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Logistics Optimizer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Faster+One&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="/static/f1logo.png" width="180" height="90" alt="F1 Logo" onerror="this.style.display='none'">
+            <h1>Formula 1: Optimization route</h1>
+        </header>
+
+        <div class="main-content">
+            <!-- Левая панель (настройки и транспорт) -->
+            <div class="sidebar">
+                <div class="params-card">
+                    <h3>Параметры оптимизации</h3>
+
+                    <div class="param-group">
+                        <label for="alpha">🕐 ВАЖНОСТЬ ВРЕМЕНИ (α): <span id="alpha_val"></span></label>
+                        <input type="range" id="alpha" min="0" max="1" step="0.1" value="0.6">
+                    </div>
+
+                    <div class="param-group">
+                        <label for="beta">💰 ВАЖНОСТЬ СТОИМОСТИ (β): <span id="beta_val"></span></label>
+                        <input type="range" id="beta" min="0" max="1" step="0.1" value="0.4">
+                    </div>
+
+                    <div class="param-group">
+                        <label for="beam_width">📏 ШИРИНА ЛУЧА (BEAM WIDTH):</label>
+                        <input type="number" id="beam_width" value="15" min="1" max="50" step="1">
+                    </div>
+
+                    <button id="optimize_btn" class="optimize-btn">ОПТИМИЗИРОВАТЬ</button>
+                </div>
+
+                <!-- Блок транспорта (исправлен: иконки и характеристики) -->
+                <div class="transport-section">
+                    <h3>ВИДЫ ТРАНСПОРТА</h3>
+                    <div class="transport-container">
+                        <div class="transport-card ship">
+                            <div class="transport-header">
+                                <span class="transport-icon">🚢</span>
+                                <span class="transport-name">Корабль</span>
+                                <span class="transport-badge global">Межконтинентальный</span>
+                            </div>
+                            <div class="transport-stats">
+                                <span class="transport-stat">Скорость: 37 км/ч</span>
+                                <span class="transport-stat">Стоимость: 30 $ / 100 км</span>
+                            </div>
+                        </div>
+                        <div class="transport-card plane">
+                            <div class="transport-header">
+                                <span class="transport-icon">✈️</span>
+                                <span class="transport-name">Самолёт</span>
+                                <span class="transport-badge global">Межконтинентальный</span>
+                            </div>
+                            <div class="transport-stats">
+                                <span class="transport-stat">Скорость: 850 км/ч</span>
+                                <span class="transport-stat">Стоимость: 900 $ / 100 км</span>
+                            </div>
+                        </div>
+                        <div class="transport-card truck">
+                            <div class="transport-header">
+                                <span class="transport-icon">🚚</span>
+                                <span class="transport-name">Грузовик</span>
+                                <span class="transport-badge limited">Только внутри континента</span>
+                            </div>
+                            <div class="transport-stats">
+                                <span class="transport-stat">Скорость: 80 км/ч</span>
+                                <span class="transport-stat">Стоимость: 90 $ / 100 км</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="transport-note">
+                        💡 <strong>Важно:</strong> При перевозке между разными континентами грузовик НЕДОСТУПЕН.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая панель (результаты) -->
+            <div class="results">
+                <div id="loading" class="loading-card" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>🔄 Оптимизация маршрута... (это может занять несколько секунд)</p>
+                </div>
+
+                <div id="result_card" class="result-card" style="display: none;">
+                    <h2>🏆 ОПТИМАЛЬНЫЙ МАРШРУТ</h2>
+
+                    <!-- Таймлайн маршрута -->
+                    <div class="route-timeline" id="routeTimeline"></div>
+
+                    <!-- Статистика -->
+                    <div class="stats-grid" id="statsGrid"></div>
+
+                    <!-- График сравнения -->
+                    <div class="chart-container">
+                        <canvas id="comparisonChart" width="400" height="200"></canvas>
+                    </div>
+
+                    <!-- Детали переходов -->
+                    <div class="transitions-container">
+                        <h3>📋 ДЕТАЛИ ПЕРЕХОДОВ</h3>
+                        <div id="transitionsList" class="transitions-list"></div>
+                    </div>
+                </div>
+
+                <div id="error_card" class="error-card" style="display: none;">
+                    <h2>❌ ОШИБКА</h2>
+                    <p id="error_message"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

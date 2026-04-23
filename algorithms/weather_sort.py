@@ -1,6 +1,3 @@
-import numpy as np
-from numpy.ma.core import maximum
-
 from data.data import *
 
 def weather_sort(binary_matrix, quality):
@@ -9,7 +6,7 @@ def weather_sort(binary_matrix, quality):
         key: [x * y for x, y in zip(binary_matrix[key], quality[key])]
         for key in binary_matrix
     }
-    months = ["Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь ", "Октябрь ", "Ноябрь ", "Декабрь "]
+    months = ["Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"]
     for key, value in result.items():
         if value:
             maximum = max(value)
