@@ -13,6 +13,7 @@ from algorithms.score import score
 
 
 
+
 from data.data import binary_matrix, quality, cities_by_month
 
 app = Flask(__name__)
@@ -20,6 +21,9 @@ CORS(app)
 @app.route('/', methods=['GET', 'POST'])
 def index():
     return render_template('index.html')
+@app.route('/tracks.html')
+def tracks():
+    return render_template('tracks.html')
 @app.route('/optimize', methods=['POST'])
 def optimize():
     data = request.get_json()
@@ -27,6 +31,12 @@ def optimize():
     alpha = float(data.get("alpha", 0.5))
     beta = float(data.get("beta", 0.5))
     beam_width = int(data.get("beam_width", 10))
+    print(f"Получены параметры: alpha={alpha}, beta={beta}, beam_width={beam_width}")  # Для отладки
+
+
+    from data.data import cities_by_month
+    for month in cities_by_month:
+        cities_by_month[month] = []
 
     # сортировка городов
     cities_by_month = weather_sort(binary_matrix, quality)
